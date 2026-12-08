@@ -1,0 +1,53 @@
+OpenShift:
+  enabled: true
+  route:
+    enabled: true
+
+searchNodes:
+  replicaCount: 1
+  image:
+    repository: "sonarsource/sonarqube"
+    tag: "2026.5.6-master-datacenter-search"
+    pullPolicy: Always
+    pullSecrets:
+      - name: pullsecret
+
+ApplicationNodes:
+  replicaCount: 1
+  jwtSecret: "dZ0EB0KxnF++nr5+4vfTCaun/eWbv6gOoXodiAMqcFo="
+  image:
+    repository: "sonarsource/sonarqube"
+    tag: "2026.5.6-master-datacenter-app"
+    pullPolicy: Always
+    pullSecrets:
+      - name: pullsecret
+
+monitoringPasscode: "test"
+
+# Connection to external PostgreSQL
+jdbcOverwrite:
+  enabled: true
+  jdbcUrl: "jdbc:postgresql://external-postgres-postgresql.sonarqube-dce.svc.cluster.local:5432/postgres"
+  jdbcUsername: "postgres"
+  jdbcSecretName: "external-postgres-postgresql"
+  jdbcSecretPasswordKey: "postgres-password"
+
+# gVisor is enabled for the Kind chart-testing run via ci/ci-values.yaml, which the OpenShift
+# chart-verifier also auto-loads. The verifier installs as a namespace-restricted user that cannot
+# create the installer's cluster-scoped resources (RuntimeClass, ClusterRole/Binding), and the
+# host-mutating installer is not meant for managed platforms like OpenShift — so disable it here.
+gvisor:
+  enabled: false
+
+# ci/ci-values.yaml also flips these on (replicaCount 0, fake images) purely to exercise the gVisor
+# RuntimeClass/installer above, which is disabled on OpenShift anyway. Left enabled, hunterAgent
+# still pulls in the Agent Egress Proxy (sonarqube.agentEgressProxy.required checks .enabled, not
+# replicaCount): its Squid pods pin containerSecurityContext.runAsUser: 13, which the namespace's
+# restricted-v2 SCC rejects (must be in the namespace's allocated UID range) — every replica fails
+# ReplicaSet FailedCreate, and helm install --wait times out after the full 20m. Disabling here
+# avoids rendering the proxy at all.
+hunterAgent:
+  enabled: false
+
+agentOrchestrator:
+  enabled: false
