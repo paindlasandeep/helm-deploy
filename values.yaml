@@ -115,11 +115,11 @@ searchNodes:
     limits:
       cpu: 800m
       memory: 3072M
-      ephemeral-storage: 512000M
+      ephemeral-storage: 15Gi
     requests:
       cpu: 400m
       memory: 3072M
-      ephemeral-storage: 1536M
+      ephemeral-storage: 10Gi
   persistence:
     enabled: true
     ## Set annotations on pvc
@@ -373,11 +373,11 @@ applicationNodes:
     limits:
       cpu: 800m
       memory: 8192M
-      ephemeral-storage: 512000M
+      ephemeral-storage: 15Gi
     requests:
       cpu: 400m
       memory: 8192M
-      ephemeral-storage: 1536M
+      ephemeral-storage: 1Gi
 
   ## Array of extra containers to run alongside the sonarqube application container
   ##
