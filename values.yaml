@@ -760,7 +760,7 @@ initFs:
       
     readOnlyRootFilesystem: true
 
- monitoringPasscode: "changeit123"
+monitoringPasscode: "changeit123"
 # Alternatively, you can define the passcode loading it from an existing secret specifying the right key
 # monitoringPasscodeSecretName: "pass-secret-name"
 # monitoringPasscodeSecretKey: "pass-key"
