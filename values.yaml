@@ -55,7 +55,7 @@ searchNodes:
     # A User Password that will be used to authenticate against the Search Cluster
     userPassword: ""
 
-  replicaCount: 3
+  replicaCount: 1
 
   skipEsMajorUpgradeCheck: false
 
@@ -198,7 +198,7 @@ applicationNodes:
   # Additional sonar properties to load from a secret with a key "secret.properties" (must be a string)
   # sonarSecretProperties:
 
-  replicaCount: 2
+  replicaCount: 1
 
   # How many revisions to retain (Deployment ReplicaSets)
   revisionHistoryLimit: 10
@@ -804,11 +804,11 @@ jdbcOverwrite:
   # (DEPRECATED) It is now required to connect to an external database
   enabled: true
   # The JDBC url of the external DB
-  jdbcUrl: "jdbc:postgresql://myPostgres/myDatabase"
+  jdbcUrl: "jdbc:postgresql://postgresql:5432/sonarqube"
   # The DB user that should be used for the JDBC connection
-  jdbcUsername: ""
+  jdbcUsername: "sonar"
   # (DEPRECATED) Please use `jdbcOverwrite.jdbcSecretName` along with `jdbcOverwrite.jdbcSecretPasswordKey` instead
-  jdbcPassword: ""
+  jdbcPassword: "Sonar@123"
   ## Alternatively, use a pre-existing k8s secret containing the DB password
   # jdbcSecretName: "sonarqube-jdbc"
   ## and the secretValueKey of the password found within that secret
