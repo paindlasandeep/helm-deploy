@@ -115,11 +115,11 @@ searchNodes:
     limits:
       cpu: 800m
       memory: 3072M
-      ephemeral-storage: 15Gi
+      ephemeral-storage: 5Gi
     requests:
       cpu: 400m
       memory: 3072M
-      ephemeral-storage: 10Gi
+      ephemeral-storage: 5Gi
   persistence:
     enabled: true
     ## Set annotations on pvc
