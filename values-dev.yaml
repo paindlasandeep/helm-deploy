@@ -1,0 +1,44 @@
+OpenShift:
+  enabled: true
+ 
+securityContext: {}
+ 
+containerSecurityContext:
+  allowPrivilegeEscalation: false
+  runAsNonRoot: true
+  seccompProfile:
+    type: RuntimeDefault
+  capabilities:
+    drop:
+      - ALL
+ 
+initContainers:
+  securityContext:
+    allowPrivilegeEscalation: false
+    runAsNonRoot: true
+    seccompProfile:
+      type: RuntimeDefault
+    capabilities:
+      drop:
+        - ALL
+ 
+initFs:
+  enabled: false
+ 
+serviceAccount:
+  create: true
+  name: sonarqube
+ 
+persistence:
+  uid: null
+  guid: null
+ 
+resources:
+  limits:
+    cpu: 800m
+    memory: 10240M
+    ephemeral-storage: 10Gi
+  requests:
+    cpu: 400m
+    memory: 4096M
+    ephemeral-storage: 2Gi
