@@ -373,11 +373,11 @@ applicationNodes:
     limits:
       cpu: 800m
       memory: 8192M
-      ephemeral-storage: 15Gi
+      ephemeral-storage: 5Gi
     requests:
       cpu: 400m
       memory: 8192M
-      ephemeral-storage: 1Gi
+      ephemeral-storage: 5Gi
 
   ## Array of extra containers to run alongside the sonarqube application container
   ##
@@ -1186,7 +1186,7 @@ agentOrchestrator:
     limits:
       cpu: "1"
       memory: 1Gi
-      ephemeral-storage: 2Gi
+      ephemeral-storage: 1Gi
   securityContext: {}
 
   # Liveness must never gate on db/storage - the orchestrator's root /health aggregates both,
@@ -1369,11 +1369,11 @@ hunterAgent:
     requests:
       cpu: "1"
       memory: 8Gi
-      ephemeral-storage: 15Gi
+      ephemeral-storage: 5Gi
     limits:
       cpu: "2"
       memory: 8Gi
-      ephemeral-storage: 15Gi
+      ephemeral-storage: 5Gi
   securityContext: {}
   # Liveness must never gate on db/storage - see agentOrchestrator.probes above.
   probes:
@@ -1511,11 +1511,11 @@ remediationAgent:
     requests:
       cpu: "1"
       memory: 2Gi
-      ephemeral-storage: 10Gi
+      ephemeral-storage: 4Gi
     limits:
       cpu: "4"
       memory: 8Gi
-      ephemeral-storage: 50Gi
+      ephemeral-storage: 5Gi
   securityContext: {}
   # Liveness must never gate on db/storage - see agentOrchestrator.probes above.
   probes:
