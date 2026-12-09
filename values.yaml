@@ -61,7 +61,7 @@ searchNodes:
 
   # Pod Disruption Budget for search nodes
   podDisruptionBudget:
-    minAvailable: 2
+    minAvailable: 1
 
   # (DEPRECATED typo) Please use searchNodes.podDisruptionBudget instead
   # podDistributionBudget:
@@ -162,10 +162,8 @@ searchNodes:
   # Topology spread constraints to apply to the search pods
   # Ref: https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/
   topologySpreadConstraints: []
-
+  
 applicationNodes:
-monitoringPasscode: "changeit123"
-
   image:
     repository: sonarqube
     tag: 2026.5.6-datacenter-app
@@ -763,7 +761,7 @@ initFs:
 
 # a monitoring passcode needs to be defined in order to get reasonable probe results
 # not setting the monitoring passcode will result in a deployment that will never be ready
-# monitoringPasscode: "changeit123"
+ monitoringPasscode: "define_it"
 # Alternatively, you can define the passcode loading it from an existing secret specifying the right key
 # monitoringPasscodeSecretName: "pass-secret-name"
 # monitoringPasscodeSecretKey: "pass-key"
