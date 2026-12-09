@@ -42,3 +42,7 @@ resources:
     cpu: 400m
     memory: 4096M
     ephemeral-storage: 2Gi
+ monitoringPasscode: "define_it"
+# Alternatively, you can define the passcode loading it from an existing secret specifying the right key
+# monitoringPasscodeSecretName: "pass-secret-name"
+# monitoringPasscodeSecretKey: "pass-key"
