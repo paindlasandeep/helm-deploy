@@ -360,7 +360,7 @@ applicationNodes:
   jvmCeOpts: ""
 
   # Set this value with a HS256 key encoded with base64. You can generate a key using the following command on a Unix system: echo -n "your_secret" | openssl dgst -sha256 -hmac "your_key" -binary | base64
-  jwtSecret: ""
+  jwtSecret: "N5gFBN46L5LYUxuVFClbRn9GpD70EMbilvtze2xmDL8="
   # can use existing secret with SONAR_AUTH_JWTBASE64HS256SECRET as key
   # existingJwtSecret: ""
 
