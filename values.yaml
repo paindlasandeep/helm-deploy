@@ -164,6 +164,8 @@ searchNodes:
   topologySpreadConstraints: []
 
 applicationNodes:
+monitoringPasscode: "changeit123"
+
   image:
     repository: sonarqube
     tag: 2026.5.6-datacenter-app
